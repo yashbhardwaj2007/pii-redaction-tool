@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.tmp.json
+node_modules/
+*.pdf
+page-*.png
+.DS_Store

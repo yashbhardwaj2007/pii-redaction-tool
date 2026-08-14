@@ -1,0 +1,176 @@
+[
+  {
+    "type": "ADDRESS",
+    "text": "Plot No. 42, Sector 18, Cyber City, Gurugram, Haryana - 122015",
+    "start": 348,
+    "end": 410
+  },
+  {
+    "type": "ADDRESS",
+    "text": "5th Floor, Tower B, DLF Phase 3, Gurugram, Haryana - 122002",
+    "start": 429,
+    "end": 488
+  },
+  {
+    "type": "FULL_NAME",
+    "text": "Rashi Patil",
+    "start": 531,
+    "end": 542
+  },
+  {
+    "type": "EMAIL",
+    "text": "rashhi.patil@gmail.com",
+    "start": 550,
+    "end": 572
+  },
+  {
+    "type": "PHONE",
+    "text": "+91 9876543210",
+    "start": 589,
+    "end": 603
+  },
+  {
+    "type": "FULL_NAME",
+    "text": "Rohan Dey",
+    "start": 667,
+    "end": 676
+  },
+  {
+    "type": "FULL_NAME",
+    "text": "Rashi Patil",
+    "start": 718,
+    "end": 729
+  },
+  {
+    "type": "FULL_NAME",
+    "text": "Rohan Dey",
+    "start": 758,
+    "end": 767
+  },
+  {
+    "type": "ADDRESS",
+    "text": "Flat No. 12B, Green Valley Apartments,\nSector 45, Gurugram, Haryana - 122003",
+    "start": 795,
+    "end": 871
+  },
+  {
+    "type": "DOB",
+    "text": "14/03/1985",
+    "start": 894,
+    "end": 904
+  },
+  {
+    "type": "PAN",
+    "text": "AAAPD1234E",
+    "start": 944,
+    "end": 954
+  },
+  {
+    "type": "AADHAAR",
+    "text": "4521 6789 1023",
+    "start": 981,
+    "end": 995
+  },
+  {
+    "type": "EMAIL",
+    "text": "rohan.dey@gmail.com",
+    "start": 1018,
+    "end": 1037
+  },
+  {
+    "type": "PHONE",
+    "text": "+91 9123456780",
+    "start": 1041,
+    "end": 1055
+  },
+  {
+    "type": "FULL_NAME",
+    "text": "Rashi Patil",
+    "start": 1062,
+    "end": 1073
+  },
+  {
+    "type": "DOB",
+    "text": "22-07-1988",
+    "start": 1102,
+    "end": 1112
+  },
+  {
+    "type": "ADDRESS",
+    "text": "House\nNo. 7, Palm Meadows, Sector 30, Gurugram, Haryana - 122001",
+    "start": 1128,
+    "end": 1192
+  },
+  {
+    "type": "PAN",
+    "text": "AAAPP5678F",
+    "start": 1205,
+    "end": 1215
+  },
+  {
+    "type": "COMPANY",
+    "text": "Meridian Trust Bank Limited",
+    "start": 1405,
+    "end": 1432
+  },
+  {
+    "type": "COMPANY",
+    "text": "Coastal Finance Bank Limited",
+    "start": 1437,
+    "end": 1465
+  },
+  {
+    "type": "COMPANY",
+    "text": "Sharma & Associates",
+    "start": 1540,
+    "end": 1559
+  },
+  {
+    "type": "COMPANY",
+    "text": "Nimbus Registry Services Limited",
+    "start": 1695,
+    "end": 1727
+  },
+  {
+    "type": "IP_ADDRESS",
+    "text": "192.168.14.27",
+    "start": 2216,
+    "end": 2229
+  },
+  {
+    "type": "IP_ADDRESS",
+    "text": "10.45.201.8",
+    "start": 2307,
+    "end": 2318
+  },
+  {
+    "type": "CREDIT_CARD",
+    "text": "4539 1488 0343 6467",
+    "start": 2426,
+    "end": 2445
+  },
+  {
+    "type": "CREDIT_CARD",
+    "text": "5500 0000 0000 0004",
+    "start": 2487,
+    "end": 2506
+  },
+  {
+    "type": "FULL_NAME",
+    "text": "Anjali Verma",
+    "start": 2588,
+    "end": 2600
+  },
+  {
+    "type": "SSN",
+    "text": "123-45-6789",
+    "start": 2637,
+    "end": 2648
+  },
+  {
+    "type": "PHONE",
+    "text": "+91 9988776655",
+    "start": 2675,
+    "end": 2689
+  }
+]

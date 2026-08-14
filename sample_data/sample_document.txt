@@ -1,0 +1,56 @@
+ENTERPRISE DATA SOLUTIONS PRIVATE LIMITED
+Red Herring Prospectus (Excerpt) -- Synthetic Test Fixture
+NOTE: This entire document is fictitious. All names, companies, numbers and
+addresses below were invented to exercise the redaction tool and are not
+real people, businesses, or records.
+
+1. REGISTERED OFFICE AND CONTACT DETAILS
+Registered Office: Plot No. 42, Sector 18, Cyber City, Gurugram, Haryana - 122015
+Corporate Office: 5th Floor, Tower B, DLF Phase 3, Gurugram, Haryana - 122002
+Company Secretary and Compliance Officer: Rashi Patil
+Email: rashhi.patil@gmail.com
+Contact Number: +91 9876543210
+
+2. OUR PROMOTERS AND DIRECTORS
+Our Company was founded by Mr. Rohan Dey (Chairman and Managing Director) and
+Ms. Rashi Patil (Whole-time Director).
+
+Mr. Rohan Dey, aged 41 years, resides at Flat No. 12B, Green Valley Apartments,
+Sector 45, Gurugram, Haryana - 122003. His Date of Birth is 14/03/1985. His
+Permanent Account Number (PAN) is AAAPD1234E and his Aadhaar number is
+4521 6789 1023. He can be reached at rohan.dey@gmail.com or +91 9123456780.
+
+Ms. Rashi Patil, aged 37 years, was born on 22-07-1988 and resides at House
+No. 7, Palm Meadows, Sector 30, Gurugram, Haryana - 122001. Her PAN is
+AAAPP5678F.
+
+The Company itself was incorporated on 09/11/2011 and its board most recently
+met on 18 January 2026 to approve this filing -- neither date is a date of birth.
+
+3. BANKERS TO THE COMPANY
+Meridian Trust Bank Limited and Coastal Finance Bank Limited are the primary
+bankers to the Company. Statutory audit is carried out by Sharma & Associates,
+Chartered Accountants.
+
+4. SUPPORT AND GRIEVANCE REDRESSAL
+For queries related to this offering, investors may contact our Registrar,
+Nimbus Registry Services Limited.
+Ticket Reference: TCK-2024-88213 (internal ticket number, not treated as PII)
+Order Reference: ORD-99217743 (internal order number, not treated as PII)
+Investor Helpdesk Email: helpdesk@enterprisedata.example (shared team inbox,
+not treated as personal PII)
+Reference Number: 1234 5678 9012 3456 (internal reference code, not a payment
+card -- included to test that lookalike numbers are NOT falsely redacted)
+
+5. IT ACCESS LOG (INTERNAL USE ONLY)
+Login attempt recorded from IP address 192.168.14.27 on the compliance portal.
+A second access attempt was logged from IP address 10.45.201.8.
+
+6. TEST REFUND TRANSACTIONS (FINANCE TEAM, SAMPLE DATA)
+Refund test transaction processed on card number 4539 1488 0343 6467.
+A second test refund was issued to card 5500 0000 0000 0004.
+
+7. EMPLOYEE EMERGENCY CONTACT RECORD (HR, NOT FOR PUBLIC DISCLOSURE)
+Employee: Anjali Verma
+SSN (US subsidiary payroll record): 123-45-6789
+Emergency Contact Number: +91 9988776655

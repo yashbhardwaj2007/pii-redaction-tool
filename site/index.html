@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PII Redaction Tool — Case File</title>
+<meta name="description" content="A hybrid regex + NER tool that finds and redacts personal data in documents, replacing each instance with a consistent, plausible fake.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#eae6da;
+    --paper-2:#e0dbcb;
+    --ink:#1c1b19;
+    --redact:#17171a;
+    --stamp:#8f2323;
+    --evidence:#2f6e62;
+    --line:#b9b2a0;
+    --max:840px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      radial-gradient(ellipse at top left, rgba(0,0,0,0.035), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(0,0,0,0.035), transparent 55%);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+
+  .top{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 0; font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:#57534a; border-bottom:1px solid var(--line);
+  }
+
+  header.hero{ padding:64px 0 40px; position:relative; }
+  .stamp{
+    position:absolute; top:8px; right:0;
+    border:3px solid var(--stamp); color:var(--stamp);
+    font-family:'Special Elite', monospace;
+    font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+    padding:8px 14px; transform:rotate(6deg);
+    opacity:.85; user-select:none;
+  }
+  @media (max-width:600px){ .stamp{ position:static; display:inline-block; margin-bottom:20px; transform:rotate(-3deg);} }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--stamp);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:'Special Elite', monospace;
+    font-weight:400;
+    font-size:clamp(34px, 6vw, 56px);
+    line-height:1.05;
+    margin:0 0 20px;
+    max-width:11ch;
+  }
+  .tagline{
+    font-size:18px; max-width:56ch; color:#3a3733; margin:0 0 28px;
+  }
+
+  .chips{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    background:var(--paper-2); border:1px solid var(--line);
+    padding:8px 12px; border-radius:2px;
+  }
+  .chip b{ color:var(--evidence); font-size:14px; }
+
+  section{ padding:44px 0; border-top:1px solid var(--line); }
+  .exhibit-label{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    letter-spacing:.12em; text-transform:uppercase; color:#75705f;
+    display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .exhibit-label::after{ content:""; flex:1; height:1px; background:var(--line); }
+  h2{
+    font-family:'Special Elite', monospace; font-weight:400;
+    font-size:26px; margin:0 0 18px;
+  }
+
+  table.method{ width:100%; border-collapse:collapse; font-size:14.5px; }
+  table.method th{
+    text-align:left; font-family:'IBM Plex Mono', monospace; font-size:11px;
+    letter-spacing:.08em; text-transform:uppercase; color:#75705f;
+    padding:0 12px 10px 0; border-bottom:1px solid var(--line);
+  }
+  table.method td{ padding:12px 12px 12px 0; border-bottom:1px solid rgba(0,0,0,0.08); vertical-align:top;}
+  table.method tr:last-child td{ border-bottom:none; }
+
+  .sample{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:2px;
+    padding:22px 24px; font-family:'IBM Plex Mono', monospace; font-size:14px;
+    line-height:2.1;
+  }
+  .redact{
+    background:var(--redact); color:var(--redact); border-radius:2px;
+    padding:0 4px; cursor:default; transition:background .15s;
+  }
+  .redact:hover, .redact:focus{ background:transparent; color:#8a1f1f; outline:1px dashed var(--stamp); }
+  .fake{
+    color:var(--evidence); font-weight:500;
+  }
+  .fake::before{ content:"→ "; color:#a8a297; }
+  .note{ font-size:12.5px; color:#75705f; margin-top:14px; }
+
+  .cta{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--ink); color:var(--paper);
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    padding:14px 20px; text-decoration:none; border-radius:2px;
+    letter-spacing:.03em;
+  }
+  .cta:hover{ background:var(--evidence); }
+  .cta:focus-visible{ outline:2px solid var(--stamp); outline-offset:2px; }
+
+  footer{
+    padding:36px 0 60px; font-size:13px; color:#5c584e;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  }
+  footer a{ text-decoration:underline; }
+  footer a:focus-visible{ outline:2px solid var(--stamp); outline-offset:2px; }
+
+  @media (prefers-reduced-motion:no-preference){
+    .stamp{ animation:stampIn .5s ease-out .2s both; }
+    h1{ animation:riseIn .6s ease-out both; }
+    @keyframes stampIn{ from{opacity:0; transform:rotate(6deg) scale(1.4);} to{opacity:.85; transform:rotate(6deg) scale(1);} }
+    @keyframes riseIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <span>Case No. PII-REDACT-01</span>
+    <span>Status: Operational</span>
+  </div>
+
+  <header class="hero">
+    <span class="stamp">Confidential</span>
+    <p class="eyebrow">Case file — assignment submission</p>
+    <h1>PII Redaction<br>Tool</h1>
+    <p class="tagline">
+      Reads a document, finds anything that could identify a real person,
+      and replaces each instance with a consistent, plausible fake — so the
+      document stays usable and nothing real leaves the building.
+    </p>
+    <div class="chips">
+      <div class="chip">Precision <b>93.5%</b></div>
+      <div class="chip">Recall <b>100%</b></div>
+      <div class="chip">F1 <b>96.7%</b></div>
+      <div class="chip">11 PII types</div>
+    </div>
+  </header>
+
+  <section>
+    <p class="exhibit-label">Exhibit A — Method</p>
+    <h2>How it finds what it redacts</h2>
+    <table class="method">
+      <tr><th>Type</th><th>Method</th><th>Why</th></tr>
+      <tr>
+        <td>Email, IP, phone, SSN, PAN, Aadhaar</td>
+        <td>Pattern matching</td>
+        <td>Fixed, well-defined formats</td>
+      </tr>
+      <tr>
+        <td>Credit card</td>
+        <td>Pattern + Luhn checksum</td>
+        <td>Format alone is ambiguous with order/ticket numbers</td>
+      </tr>
+      <tr>
+        <td>Date of birth</td>
+        <td>Pattern + context keyword</td>
+        <td>Only flagged near "DOB" / "born on" — a filing has many dates that aren't birthdays</td>
+      </tr>
+      <tr>
+        <td>Full name, company</td>
+        <td>NER model + regex supplements</td>
+        <td>No fixed shape; needs language context, not just pattern</td>
+      </tr>
+      <tr>
+        <td>Address</td>
+        <td>Keyword-anchored capture</td>
+        <td>Triggered by "Registered Office:", "resides at", etc.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <p class="exhibit-label">Exhibit B — Sample</p>
+    <h2>Before / after</h2>
+    <div class="sample">
+      Mr. <span class="redact" tabindex="0">Rohan&nbsp;Dey</span><span class="fake">Joshua&nbsp;Gonzalez</span>,
+      reachable at <span class="redact" tabindex="0">rohan.dey@gmail.com</span><span class="fake">joshua.gonzalez@example.com</span>
+      or <span class="redact" tabindex="0">+91&nbsp;9123456780</span><span class="fake">+91&nbsp;9397259715</span>.
+    </div>
+    <p class="note">Hover or tab onto a redaction bar to see what it covered. Sample data only — fully fictitious, from the tool's own test fixture. The same real value always maps to the same fake value throughout a document.</p>
+  </section>
+
+  <section>
+    <p class="exhibit-label">Exhibit C — Source</p>
+    <h2>Full writeup, code, and evaluation report</h2>
+    <p class="tagline" style="margin-bottom:22px;">
+      Detection + redaction logic in Python (regex + spaCy NER), final
+      document rendering via a small Node/docx-js step. Evaluation numbers
+      above come from a script run against a hand-labeled test set —
+      reproducible, not hand-typed.
+    </p>
+    <a class="cta" href="https://github.com/yashbhardwaj2007/pii-redaction-tool" target="_blank" rel="noopener">
+      View repository on GitHub →
+    </a>
+  </section>
+
+  <footer>
+    <span>Yash Bhardwaj — B.Tech CSE, Lovely Professional University</span>
+    <span>
+      <a href="https://yashbhardwaj-portfolio.pages.dev" target="_blank" rel="noopener">Portfolio</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/yashbhardwaj2007" target="_blank" rel="noopener">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="https://linkedin.com/in/yash-bhardwaj9420" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
